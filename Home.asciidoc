@@ -1,0 +1,50 @@
+Home
+Liu Xiaofeng edited this page on 13 Jan 2019 · 11 revisions
+欢迎来到nlp4han的Wiki！
+
+安装
+利用git clone或项目zip将nlp4han下载到本地
+通过Eclipse导入maven项目
+使用
+nlp4han是一个完整的中文自然语言处理工具集，支持模型的训练、交叉验证和评价，也提供面向最终用户直接使用的经过调优的模型。
+
+中文断句
+基于规则的com.lc.nlp4han.segment.SentenceSegmenterRule对一行文本进行断句，并返回句子序列。
+
+SentenceSegmenter segmenter = new SentenceSegmenterRule();
+String line = "待断句的段落，一行内。";
+String[] sentences = segmenter.segment(line);
+for (String sentence : sentences)
+    System.out.println("<s>" + sentence + "</s>");
+中文分词
+nlp4han提供了基于最大熵的中文分词方法，并可以根据中文分词语料进行分词模型训练、交叉验证和评价。
+
+模型训练
+模型训练应用为com.lc.nlp4han.segment.maxent.WordSegMETrainerTool，中文分词模型训练如下：
+
+java com.lc.nlp4han.segment.maxent.WordSegMETrainerTool -data <corpusFile> -model <modelFile> -encoding <encoding> [-context <contextGenClass>] [-cutoff <num>] [-iters <num>]
+必须参数corpusFile为分词语料路径，modelFile为输出分词模型保存文件路径，encoding为分词语料文本编码。
+
+交叉验证
+交叉验证应用为com.lc.nlp4han.segment.maxent.WordSegCrossValidatorTool，中文分词交叉验证如下：
+
+java com.lc.nlp4han.segment.maxent.WordSegCrossValidatorTool -data <corpusFile> -encoding <encoding> [-context <contextGenClass>] [-cutoff <num>] [-iters <num>]
+必须参数corpusFile为分词语料路径，encoding为分词语料文本编码。
+
+模型评价
+模型评价应用为com.lc.nlp4han.segment.maxent.WordSegEvalTool，中文分词模型评价如下：
+
+java com.lc.nlp4han.segment.maxent.WordSegEvalTool -model <modelFile> -gold <goldFile>  -encoding <encoding> [-error <errorFile>] [-context <contextGenClass>]
+必须参数modelFile为训练得到的中文分词模型文件，encoding为评价语料文本goldFile编码，goldFile为评价语料。
+
+中文词性标注
+中文组块分析
+中文NER
+中文依存句法分析
+中文短语结构句法分析
+中文情感分析
+TODO
+面向各种自然语言处理任务的语料
+语料标注、浏览、查询、统计和分析的GUI工具
+深度学习框架使用
+更多的自然语言处理任务：机器翻译、语音处理等
